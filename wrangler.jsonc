@@ -1,0 +1,43 @@
+{
+  "name": "cloudflare-irc-chat",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-04-03",
+  "compatibility_flags": ["nodejs_compat"],
+  
+  // D1 数据库配置（存储用户和房间列表）
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "irc-chat-db",
+      "database_id": "您的数据库ID" // 运行 wrangler d1 create irc-chat-db 获取
+    }
+  ],
+  
+  // Durable Objects 配置（处理 WebSocket 和实时状态）
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_ROOM",
+        "class_name": "ChatRoom"
+      }
+    ]
+  },
+  
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChatRoom"]
+    }
+  ],
+  
+  // 静态资源配置（前端构建产物）
+  "site": {
+    "bucket": "./public"
+  },
+  
+  "observability": {
+    "logs": {
+      "enabled": true
+    }
+  }
+}

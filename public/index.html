@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRC 聊天室 - Cloudflare Edge</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧边栏 -->
+        <div class="sidebar-left">
+            <!-- 用户信息 -->
+            <div class="user-info">
+                <div class="avatar" id="userAvatar"></div>
+                <div class="username" id="userName">未登录</div>
+            </div>
+            
+            <!-- 积分和任务 -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-label">积分</span>
+                    <span class="stat-value" id="userPoints">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">消息数</span>
+                    <span class="stat-value" id="messageCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">在线时长</span>
+                    <span class="stat-value" id="onlineTime">0分钟</span>
+                </div>
+            </div>
+            
+            <!-- 任务列表 -->
+            <div class="tasks-section">
+                <h3 class="section-title">任务</h3>
+                <div class="task-item completed">
+                    <span class="task-check">✓</span>
+                    <span class="task-text">完成注册</span>
+                </div>
+                <div class="task-item" id="taskSend10">
+                    <span class="task-check">○</span>
+                    <span class="task-text">发送10条消息</span>
+                </div>
+                <div class="task-item" id="taskJoin5Rooms">
+                    <span class="task-check">○</span>
+                    <span class="task-text">加入5个房间</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主聊天区域 -->
+        <div class="main-chat-area">
+            <!-- 顶部栏 -->
+            <div class="top-bar">
+                <div class="room-info">
+                    <h2 class="room-name" id="currentRoomName">选择一个房间开始聊天</h2>
+                    <span class="room-users" id="currentRoomUsers">0 人在线</span>
+                </div>
+                <div class="top-actions">
+                    <button class="btn-icon" id="settingsBtn" title="设置">⚙</button>
+                </div>
+            </div>
+            
+            <!-- 消息区域 -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="empty-state">
+                    <div class="empty-icon">💬</div>
+                    <p>选择左侧房间开始聊天</p>
+                </div>
+            </div>
+            
+            <!-- 输入区域 -->
+            <div class="input-area" id="inputArea" style="display: none;">
+                <input 
+                    type="text" 
+                    class="message-input" 
+                    id="messageInput" 
+                    placeholder="输入消息..." 
+                    autocomplete="off"
+                >
+                <button class="send-btn" id="sendBtn">发送</button>
+            </div>
+        </div>
+        
+        <!-- 右侧边栏 -->
+        <div class="sidebar-right">
+            <div class="rooms-section">
+                <h3 class="section-title">房间列表</h3>
+                <div class="rooms-list" id="roomsList"></div>
+                
+                <button class="create-room-btn" id="createRoomBtn">+ 创建房间</button>
+            </div>
+            
+            <!-- 在线用户 -->
+            <div class="online-users-section">
+                <h3 class="section-title">在线用户</h3>
+                <div class="users-list" id="usersList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 创建房间对话框 -->
+    <div class="modal" id="createRoomModal" style="display: none;">
+        <div class="modal-content">
+            <h3>创建新房间</h3>
+            <input type="text" id="newRoomName" placeholder="房间名称" class="modal-input">
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelCreateRoom">取消</button>
+                <button class="btn-primary" id="confirmCreateRoom">创建</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 设置对话框 -->
+    <div class="modal" id="settingsModal" style="display: none;">
+        <div class="modal-content">
+            <h3>设置</h3>
+            <div class="setting-item">
+                <label class="setting-label">用户名</label>
+                <input type="text" id="settingsUsername" class="modal-input">
+            </div>
+            <div class="setting-item">
+                <label class="setting-label">背景图片 URL</label>
+                <input type="text" id="settingsBackground" class="modal-input" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="setting-item">
+                <label class="setting-label">不透明度</label>
+                <input type="range" id="settingsOpacity" min="0" max="100" value="100" class="setting-slider">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelSettings">取消</button>
+                <button class="btn-primary" id="saveSettings">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/app.js"></script>
+</body>
+</html>
